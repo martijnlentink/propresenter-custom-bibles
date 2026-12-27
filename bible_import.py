@@ -46,7 +46,9 @@ def resource_path(relative_path):
     return os.path.join(base_path, relative_path)
 
 def retrieve_bibles_for_language(lang):
-    bibles_resp = get(f"https://www.bible.com/api/bible/versions?language_tag={lang}&type=all", headers=headers)
+    # Bible.com removed /api/bible/versions; the same list is served by YouVersion.
+    bibles_resp = get(f"https://bible.youversionapi.com/3.1/versions.json?language_tag={lang}&type=all", headers=headers)
+    bibles_resp.raise_for_status()
     bible_list_json = bibles_resp.json()
     available_bibles = { x['id']:x for x in bible_list_json["response"]["data"]["versions"]}
 
@@ -108,22 +110,23 @@ def choose_language():
 
         print("Please select a valid language from the list. Press TAB to select.")
 
-def retrieve_api_id():
-    landing_page_response = get("https://www.bible.com")
-    html_page = lxml.html.fromstring(landing_page_response.text)
-    next_data_script = html_page.xpath("//script[@id='__NEXT_DATA__']")
-    next_data = json.loads(next_data_script[0].text)
-    api_id = next_data["buildId"]
-
-    return api_id
+def retrieve_chapter(selected_bible_id, usfm):
+    # Bible.com no longer exposes the old Next.js chapter JSON used by this script.
+    chapter_resp = get(
+        f"https://bible.youversionapi.com/3.1/chapter.json?id={selected_bible_id}&reference={usfm}",
+        headers=headers,
+    )
+    chapter_resp.raise_for_status()
+    return chapter_resp.json()["response"]["data"]
 
 def download_bible_chapters(location, selected_bible_id, selected_bible_abbr, bible_metadata):
     offline_location = bible_metadata.get("offline", None)
+    offline_url = offline_location.get("url") if offline_location else None
 
     # Download bible using offline yves files
-    if offline_location is not None:
-        offline_url = offline_location["url"]
+    if offline_url:
         response = get(f"https:{offline_url}")
+        response.raise_for_status()
         zip_file = zipfile.ZipFile(io.BytesIO(response.content))
         yves_zip = os.path.join(location, "yves")
         zip_file.extractall(yves_zip)
@@ -137,35 +140,27 @@ def download_bible_chapters(location, selected_bible_id, selected_bible_abbr, bi
             with open(os.path.join(location, chapter_identifier), "w", encoding='utf-8') as file:
                 file.writelines(decoded_data)
     else:
-        #  Download bible per page
+        #  Download bible per chapter from the current chapter API
         next = bible_metadata["books"][0]["chapters"][0]["usfm"]
         retries = 5
         book_names = {}
-        api_id = retrieve_api_id()
 
         while next is not None:
             try:
                 print(f"Retrieving bible chapter: {next}".ljust(40), end="\r", flush=True)
 
-                url = f"https://www.bible.com/_next/data/{api_id}/en/bible/{selected_bible_id}/{next}.{selected_bible_abbr}.json"
-                res = get(url, headers=headers)
-                data = res.json()
+                data = retrieve_chapter(selected_bible_id, next)
+                filename = data["reference"]["usfm"][0]
+                contents = data["content"]
 
-                if "__N_REDIRECT" in data["pageProps"] or data["pageProps"]["chapterInfo"] is None:
-                    res = get(f"{url}?version={selected_bible_id}&usfm={next}.{selected_bible_abbr}")
-                    data = res.json()
-
-                filename = data["pageProps"]["params"]["usfm"]
-                contents = data["pageProps"]["chapterInfo"]["content"]
-
-                human_book_name: str = data['pageProps']['chapterInfo']["reference"]["human"]
+                human_book_name: str = data["reference"]["human"]
                 book_code = next[:3]
                 book_names[book_code] = human_book_name.rsplit(' ', 1)[0]
 
                 with open(os.path.join(location, filename), "w", encoding='utf-8') as file:
                     file.writelines(html.unescape(contents))
 
-                nextObj = data["pageProps"]["chapterInfo"]["next"]
+                nextObj = data["next"]
                 next = nextObj["usfm"][0] if nextObj is not None else None
 
                 #time.sleep(.5)
