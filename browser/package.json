@@ -1,0 +1,14 @@
+{
+  "name": "propresenter-bible-browser",
+  "private": true,
+  "description": "Development tools for the standalone browser importer",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node build.mjs --sync",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "fflate": "0.8.4",
+    "playwright": "1.64.1"
+  }
+}

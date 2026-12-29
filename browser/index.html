@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://nodejs.bible.com https://bible.helloao.org; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Bible Importer for ProPresenter</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3.8 5 3.5 2 4.1v15c3-.6 7-.3 10 1.9 3-2.2 7-2.5 10-1.9v-15C19 3.5 15 3.8 12 6Zm0 0v15"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7.5.5l4-4a5 5 0 0 0-7-7l-2.2 2.2M14 10a5 5 0 0 0-7.5-.5l-4 4a5 5 0 0 0 7 7l2.2-2.2"/></symbol>
+    <symbol id="library" viewBox="0 0 24 24"><path d="M3 4v16m5-16v16m5-14v14m3-16 5 15M3 8h5m-5 9h5m10-7 2-.7"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5a1 1 0 0 1 1-1h6l2 3h10a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7Zm0 4h20"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c-2 2-6 3-9 3v5c0 6 4 10 9 12 5-2 9-6 9-12V5c-3 0-7-1-9-3Zm-4 9 3 3 5-5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+
+  <header>
+    <div class="bar">
+      <div class="brand"><span class="mark"><svg aria-hidden="true"><use href="#book"/></svg></span>Import Helper</div>
+      <button class="plain" id="guide"><svg aria-hidden="true"><use href="#book"/></svg>Installation guide</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Custom Bibles<br>for ProPresenter</h1>
+        <p>Turn a translation into a Bible file for Windows or Mac.</p>
+      </div>
+      <svg class="art" viewBox="0 0 330 185" fill="none" aria-hidden="true">
+        <defs>
+          <pattern id="rays" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+            <path d="M0 0V4" stroke="#996631" stroke-width=".7"/>
+          </pattern>
+          <path id="leaf" d="M0 0Q-16-5-12-24Q2-17 0 0Z" fill="#658475"/>
+          <g id="branch" stroke="#29594d" stroke-width="1.25">
+            <path d="M0 0Q-24-20-26-74"/>
+            <use href="#leaf" transform="translate(-26 -65) rotate(-5)"/>
+            <use href="#leaf" transform="translate(-24 -50) rotate(-29) scale(1.05)"/>
+            <use href="#leaf" transform="translate(-19 -38) rotate(55) scale(.96)"/>
+            <use href="#leaf" transform="translate(-12 -24) rotate(-34) scale(1.2)"/>
+            <use href="#leaf" transform="translate(-8 -22) rotate(55) scale(.85)"/>
+          </g>
+          <g id="pages" stroke="#204c42" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M165 112Q136 73 67 86L42 140Q105 126 165 151Z" fill="#efe6cd" stroke-width="1.7"/>
+            <path d="M165 110Q125 76 72 77L48 132Q107 124 165 151Z" fill="#f3ecd9" stroke-width="1.5"/>
+            <path d="M165 110Q131 71 83 68L54 125Q117 121 165 150Z" fill="#fffdf5" stroke-width="1.8"/>
+            <path d="M70 111Q118 110 153 136M73 105Q118 107 153 132M76 99Q119 103 154 128M79 93Q120 97 154 124M82 87Q121 92 154 120M85 81Q123 87 154 116" stroke="#a49b7f" stroke-width="1"/>
+          </g>
+        </defs>
+        <ellipse cx="166" cy="154" rx="139" ry="10" fill="#e1dfcf"/>
+        <circle cx="165" cy="81" r="49" fill="#f2c56c"/>
+        <circle cx="165" cy="81" r="44" stroke="url(#rays)" stroke-width="8"/>
+        <path d="M165 24V7m15 19 3-9m12 15 8-14m5 22 8-6m1 18 18-8M150 26l-3-9m-12 15-8-14m-5 22-8-6m-1 18-18-8" stroke="#c1893c" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M40 107Q98 31 184 90L279 125H40Z" fill="#c6d4bb"/>
+        <path d="M120 111Q194 38 290 94L300 126H117Z" fill="#93b09b"/>
+        <path d="M152 107Q208 58 263 74M116 88Q88 67 67 79" stroke="#507763" stroke-width="1.4"/>
+        <use href="#branch" transform="translate(67 140) rotate(-15)"/>
+        <use href="#branch" transform="translate(263 140) scale(-1 1) rotate(-15)"/>
+        <path d="M165 151Q111 119 42 129L30 147Q103 135 151 158Q165 167 179 158Q228 135 300 147L288 129Q222 119 165 151Z" fill="#24584b" stroke="#204c42" stroke-width="2.5" stroke-linejoin="round"/>
+        <use href="#pages"/>
+        <use href="#pages" transform="translate(330 0) scale(-1 1)"/>
+        <path d="M232 99Q219 118 218 170L208 161 198 174Q200 125 213 106Z" fill="#c06643" stroke="#784632" stroke-width="1.3"/>
+        <path d="M66 31q9-2 15 6 2-9 12-10m140 3q8-1 12 5 2-7 10-8" stroke="#31594e" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <noscript>Enable JavaScript in your browser to use Bible Importer.</noscript>
+    <div id="startup" role="alert">The importer couldn't start. Open the complete browser folder or the single-file edition in a current browser.</div>
+
+    <div class="steps" aria-label="Import steps">
+      <span aria-current="step"><b>1</b>Choose Bible</span><i></i>
+      <span><b>2</b>Review</span><i></i>
+      <span><b>3</b>Install</span>
+    </div>
+
+    <section class="card" id="choose" aria-label="Choose Bible">
+      <div class="tabs" role="group" aria-label="Bible source">
+        <button data-panel="online" aria-pressed="true"><svg aria-hidden="true"><use href="#link"/></svg>Bible.com</button>
+        <button data-panel="catalog" aria-pressed="false"><svg aria-hidden="true"><use href="#library"/></svg>Browse library</button>
+        <button data-panel="local" aria-pressed="false"><svg aria-hidden="true"><use href="#folder"/></svg>My files</button>
+      </div>
+      <div class="panel" id="online">
+        <form id="lookup">
+          <div class="line">
+            <label for="address">Bible.com link</label>
+            <a href="https://www.bible.com/versions" target="_blank" rel="noopener noreferrer">Find a translation <svg aria-hidden="true"><use href="#up-right"/></svg></a>
+          </div>
+          <p>Open any chapter in your preferred translation and paste its address here.</p>
+          <div class="row">
+            <input id="address" type="text" placeholder="bible.com/bible/206/GEN.1.WEBUS" autocapitalize="off" autocomplete="off" spellcheck="false" required>
+            <button type="submit" class="primary">Find Bible <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <p class="hint" id="example-line">Try an example <button type="button" class="text" id="example">World English Bible</button></p>
+        </form>
+        <div id="version" hidden>
+          <div class="summary">
+            <div class="cover" id="version-label"></div>
+            <div><h2 id="version-title" dir="auto" tabindex="-1"></h2><p id="version-info"></p></div>
+          </div>
+          <p class="credit" id="version-credit"></p>
+          <div id="available">
+            <h3>Save the ZIP, then choose it below</h3>
+            <p>Save the file from Bible.com and come back here. If your browser unzips it automatically, choose the extracted folder.</p>
+            <a class="secondary" id="archive" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#download"/></svg>Download ZIP</a>
+            <div class="drop" id="zip-drop">
+              <svg aria-hidden="true"><use href="#upload"/></svg>
+              <strong>Drop the downloaded ZIP here</strong>
+              <div class="actions">
+                <button class="primary" data-pick="zip-input">Choose ZIP</button>
+                <button class="secondary" data-pick="zip-folder">Choose folder</button>
+              </div>
+              <input type="file" id="zip-input" accept=".zip" hidden>
+              <input type="file" id="zip-folder" webkitdirectory multiple hidden>
+            </div>
+          </div>
+          <div id="unavailable" hidden>
+            <h3>No downloadable ZIP for this edition</h3>
+            <p>This browser can't retrieve individual Bible.com pages. Try the library or choose your own copy in My files.</p>
+            <button class="secondary" id="alternative">Search the library</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="catalog" hidden>
+        <label for="search">Find a translation</label>
+        <div class="searchbox">
+          <svg aria-hidden="true"><use href="#search-icon"/></svg>
+          <input type="search" id="search" placeholder="Search by language, Bible name or abbreviation" autocomplete="off">
+        </div>
+        <div class="line hint"><span id="matches" aria-live="polite"></span><a href="https://bible.helloao.org/" target="_blank" rel="noopener noreferrer">Free Use Bible <svg aria-hidden="true"><use href="#up-right"/></svg></a></div>
+        <div id="results"></div>
+        <button class="text" id="more" hidden>Show more translations</button>
+        <button class="secondary" id="retry" hidden>Reload library</button>
+        <div id="selection" hidden>
+          <p class="credit" id="library-credit"></p>
+          <button id="get-edition" class="primary">Review Bible <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="panel" id="local" hidden>
+        <div class="drop" id="file-drop">
+          <svg aria-hidden="true"><use href="#upload"/></svg>
+          <h2>Drop Bible files here</h2>
+          <p>Choose a Bible ZIP, USX books or a complete library JSON file.</p>
+          <div class="actions">
+            <button class="primary" data-pick="file-input">Choose files</button>
+            <button class="secondary" data-pick="folder-input">Choose folder</button>
+          </div>
+          <input type="file" id="file-input" multiple hidden>
+          <input type="file" id="folder-input" webkitdirectory multiple hidden>
+        </div>
+        <p class="hint">Already used the desktop importer? Choose one translation folder inside <code>download</code> or <code>output</code>.</p>
+      </div>
+    </section>
+
+    <section class="card panel" id="review" hidden>
+      <button class="back text"><svg aria-hidden="true"><use href="#arrow"/></svg>Choose another Bible</button>
+      <div class="line"><h2 tabindex="-1">Review your Bible</h2><span id="counts"></span></div>
+      <p class="hint" id="get-details" hidden>This download includes a version number. <button class="text" id="fill-details">Look up names on Bible.com</button></p>
+      <form id="create">
+        <div class="fields">
+          <label>Bible name<input id="name" required dir="auto" maxlength="160" placeholder="My translation" autocomplete="off"></label>
+          <label>Abbreviation<input id="display" required dir="auto" maxlength="40" placeholder="e.g. WEB" autocomplete="off"></label>
+        </div>
+        <details id="language-details">
+          <summary id="language-summary">Language</summary>
+          <div class="fields language">
+            <label>Language<input id="language" maxlength="100" placeholder="e.g. English"></label>
+            <label>Language code<input id="iso" pattern="[A-Za-z]{3}" maxlength="3" placeholder="e.g. eng"></label>
+            <label>Text direction<select id="direction"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></label>
+          </div>
+        </details>
+        <div class="preview">
+          <div class="line"><h3>Text preview</h3>
+            <div class="actions">
+              <select id="book-select" aria-label="Preview book"></select>
+              <select id="chapter-select" aria-label="Preview chapter"></select>
+            </div>
+          </div>
+          <div id="verses" tabindex="0" role="region" aria-label="Chapter preview"></div>
+        </div>
+        <p class="credit" id="review-credit"></p>
+        <button type="submit" class="primary">Create Bible file <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </form>
+    </section>
+
+    <section class="card panel" id="ready" hidden>
+      <button class="back text"><svg aria-hidden="true"><use href="#arrow"/></svg>Choose another Bible</button>
+      <div class="finish">
+        <span class="success"><svg aria-hidden="true"><use href="#check"/></svg></span>
+        <div><h2 tabindex="-1">Your Bible is ready</h2><p id="filename" dir="auto"></p></div>
+        <a id="download-file" class="secondary"><svg aria-hidden="true"><use href="#download"/></svg>Download .rvbible for Mac</a>
+      </div>
+      <button class="text" id="edit">Edit Bible details</button>
+      <div id="ready-guide"></div>
+      <section id="windows-zip">
+        <h3>Register manually with a Windows ZIP</h3>
+        <p>Recommended. This registers your Bible in one folder so ProPresenter can reuse it at every startup.</p>
+        <ol>
+          <li>If you previously sideloaded this Bible, move its .rvbible file out of the <strong>sideload</strong> subfolder.</li>
+          <li>Choose the current <strong>BibleData.proPref</strong> file from the Bibles folder shown above.</li>
+        </ol>
+        <button class="secondary" data-pick="pref-input">Choose BibleData.proPref</button>
+        <input id="pref-input" type="file" hidden>
+        <div id="registration" hidden>
+          <label for="slot">Choose an unused edition you won't need</label>
+          <select id="slot"></select>
+          <button class="primary" id="make-windows">Create Windows ZIP</button>
+          <div id="registered" hidden>
+            <a class="primary" id="windows-file"><svg aria-hidden="true"><use href="#download"/></svg>Download Windows ZIP</a>
+            <p>Extract the ZIP. Copy the new folder and <strong>BibleData.proPref</strong> into <strong>Bibles</strong>. Only replace the index if you have a backup and it hasn't changed. Reopen ProPresenter.</p>
+          </div>
+        </div>
+      </section>
+      <details id="windows-sideload">
+        <summary>Alternative: sideload an .rvbible file</summary>
+        <p><strong>Every time ProPresenter starts, it unpacks the entire Bible into a new folder.</strong> It keeps the previous copies, so disk usage grows with every startup.</p>
+        <p>With ProPresenter closed, copy the downloaded .rvbible file into the <strong>sideload</strong> subfolder inside Bibles. Leave the file zipped.</p>
+        <p>To stop new copies, close ProPresenter and move the .rvbible file out of sideload. Existing copies remain on disk.</p>
+        <a id="sideload-file" class="secondary"><svg aria-hidden="true"><use href="#download"/></svg>Download .rvbible for sideloading</a>
+      </details>
+    </section>
+
+    <div id="busy" class="card panel" hidden>
+      <div class="line"><strong id="status" role="status"></strong><button class="text" id="cancel">Cancel</button></div>
+      <progress aria-label="Import progress"></progress>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <footer><svg aria-hidden="true"><use href="#shield"/></svg><span>Your files stay on this device. Only convert Bibles you have permission to use.</span></footer>
+  </main>
+
+  <dialog id="help" aria-labelledby="install-title">
+    <button class="plain" id="close-guide" aria-label="Close guide"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div id="guide-content">
+      <section id="instructions">
+        <h2 id="install-title">Install in ProPresenter</h2>
+        <div class="platform" role="group" aria-label="Operating system">
+          <button data-os="windows">Windows</button><button data-os="mac">macOS</button>
+        </div>
+        <ol>
+          <li>Close ProPresenter. Keep a backup of your current Bibles before making changes.</li>
+          <li><span id="open-path"></span>
+            <div class="path"><code id="path"></code><button class="plain" id="copy-path" aria-label="Copy folder path"><svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button></div>
+            <span class="hint" id="path-hint"></span>
+          </li>
+          <li id="mac-copy">Copy the downloaded <strong>.rvbible</strong> file into that folder. Keep the file intact. If a file has the same name, back it up before replacing it.</li>
+          <li id="mac-reopen">Reopen ProPresenter and select your translation in the Bibles tab.</li>
+        </ol>
+      </section>
+    </div>
+  </dialog>
+  <script src="vendor/fflate.js"></script>
+  <script src="windows-slots.js"></script>
+  <script src="bible.js"></script>
+  <script src="translations.js"></script>
+  <script src="parsers.js"></script>
+  <script src="files.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

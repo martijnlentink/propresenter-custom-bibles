@@ -1,0 +1,3 @@
+[build]
+  command = "node browser/build.mjs && mkdir -p public && cp dist/Bible-Importer.html public/index.html"
+  publish = "public"
