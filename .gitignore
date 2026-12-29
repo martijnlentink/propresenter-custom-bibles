@@ -5,3 +5,7 @@ download
 output
 build
 dist
+node_modules/
+
+/public/
+/.netlify/

@@ -1,10 +1,29 @@
-# Custom Bible translations in ProPresenter 7
+# Custom Bible translations in ProPresenter
 
-![Custom translation in ProPresenter](/Resources/example.png)
+ProPresenter offers a list of bible translations to use during your services. However quite a few translations are missing currently. After inspecting the code and file structure of how ProPresenter stores bibles on the disk I managed to recreate the right structures for other translations to be used.
 
-ProPresenter offers a list of bible translations to use during your services. In Dutch however quite a few translations are missing `NBV21` being one of them. After multiple requests to RenewedVision team to add it, they never did. After inspecting the code and file structure of how ProPresenter stores bibles on the disk I leveraged this to create new translations which can be opened an used.
+## Browser importer
 
-## How to automatically
+[Open Bible Importer in your browser](https://propresenter-bible-importer.netlify.app/) as an alternative to downloading and running the desktop executable.
+Your browser reads your files, converts the translation and creates the ProPresenter Bible file on your computer. Your files stay on your machine. 
+
+[![Bible Importer showing the three ways to choose a translation](Resources/importer.png)](https://propresenter-bible-importer.netlify.app/)
+
+1. Choose **Bible.com**, **Browse library** or **My files**. For Bible.com,
+   paste a chapter link. When a ZIP is available, download it and drop it back
+   onto the page. The library imports directly. My files works offline.
+2. Check the name, abbreviation and chapter preview. Select **Create Bible file**
+   and then choose your platform.
+3. Close ProPresenter, back up your Bibles and follow the Windows or Mac
+   instructions. On Windows, register in an unused slot to avoid repeated
+   sideload extraction. The **Windows ZIP** includes the updated index and Bible folder.
+
+Only convert translations you have permission to use. Some Bible.com editions
+have no available download. See the [browser guide](browser/README.md) for
+supported files, installation paths and the CORS limitation.
+
+## Alternative: Desktop importer
+![Custom translation in ProPresenter](Resources/example.png)
 
 I created a script which automatically downloads a Bible translation from bible.com and converts it to a ProPresenter bible (RVBible format). You can run the script, which will guide you through the steps needed to download and install the bible for ProPresenter.
 
@@ -85,7 +104,7 @@ ProPresenter enables you to install bibles through their in application store. T
 After downloading a bible it is stored on the users machine for easy lookup and (offline) use. Installed bibles on a machine are available for all users and is not bound to a single user profile.
 There is a slight difference in how these bibles are stored between Mac OSX systems and Windows.
 
-On Windows these are stored in a Bibles folder, with an index file `BibleData.proRef`. This file holds a list of pipe separated bible installations with UUIDs refering to folder names where the contents of the translations are stored.
+On Windows these are stored in a Bibles folder, with an index file `BibleData.proPref`. This file holds a list of pipe separated bible installations with UUIDs refering to folder names where the contents of the translations are stored.
 
 On Mac the contents of the bibles, which are the files in the UUID folders, are stored in a ZIP file with `.rvbible` as extension. For Mac there is no index file.
 
