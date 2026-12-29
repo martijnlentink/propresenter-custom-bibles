@@ -25,13 +25,6 @@ from prompt_toolkit import prompt
 from prompt_toolkit.completion import Completer, Completion
 from prompt_toolkit.shortcuts import radiolist_dialog
 
-headers = {
-    "Referer": "https://bible.com/",
-    "Origin": "https://bible.com",
-    "Accept": "application/json",
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/118.0.0.0 Safari/537.36"
-}
-
 download_folder = "download"
 output_folder = "output"
 
@@ -47,7 +40,7 @@ def resource_path(relative_path):
 
 def retrieve_bibles_for_language(lang):
     # Bible.com removed /api/bible/versions; the same list is served by YouVersion.
-    bibles_resp = get(f"https://bible.youversionapi.com/3.1/versions.json?language_tag={lang}&type=all", headers=headers)
+    bibles_resp = get(f"https://bible.youversionapi.com/3.1/versions.json?language_tag={lang}&type=all")
     bibles_resp.raise_for_status()
     bible_list_json = bibles_resp.json()
     available_bibles = { x['id']:x for x in bible_list_json["response"]["data"]["versions"]}
@@ -114,7 +107,6 @@ def retrieve_chapter(selected_bible_id, usfm):
     # Bible.com no longer exposes the old Next.js chapter JSON used by this script.
     chapter_resp = get(
         f"https://bible.youversionapi.com/3.1/chapter.json?id={selected_bible_id}&reference={usfm}",
-        headers=headers,
     )
     chapter_resp.raise_for_status()
     return chapter_resp.json()["response"]["data"]
